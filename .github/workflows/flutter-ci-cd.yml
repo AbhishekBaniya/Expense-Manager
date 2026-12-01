@@ -42,7 +42,14 @@ jobs:
         run: flutter analyze
 
       - name: Run tests
-        run: flutter test
+        run: flutter test --coverage
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v6
+        with:
+          name: coverage-report
+          path: coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 14
 
   # 2. Android
   android:
