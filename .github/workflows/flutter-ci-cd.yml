@@ -2,15 +2,12 @@ name: Expense Manager CI/CD
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main, master ]
     tags:
       - 'v*'
 
   pull_request:
-
-    branches:
-      - main
+    branches: [ main, master ]
 
   workflow_dispatch:
 
@@ -40,6 +37,9 @@ jobs:
 
       - name: Check Dart formatting
         run: dart format --output=none --set-exit-if-changed .
+
+      - name: Generate Drift code
+        run: dart run build_runner build --delete-conflicting-outputs
 
       - name: Analyze project
         run: flutter analyze
@@ -189,34 +189,6 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  # 6. macOS
-  macos:
-    name: Build macOS
-    needs: quality
-    runs-on: macos-latest
-
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.50.1'
-          channel: stable
-          cache: true
-
-      - run: flutter pub get
-
-      - name: Build macOS
-        run: flutter build macos --release
-
-      - name: Upload macOS artifact
-        uses: actions/upload-artifact@v6
-        with:
-          name: macos-build
-          path: build/macos/Build/Products/Release/Runner.app
-          if-no-files-found: error
-          retention-days: 14
-
   # 7. Linux
   linux:
     name: Build Linux
@@ -255,7 +227,6 @@ jobs:
           path: build/linux/x64/release/bundle/
           if-no-files-found: error
           retention-days: 14
-
 
   # 8. Create GitHub Release
   release:

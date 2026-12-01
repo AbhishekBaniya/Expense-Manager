@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "632336740576",
+    "project_id": "offline-expense-manager",
+    "storage_bucket": "offline-expense-manager.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:632336740576:android:0d3085eefb1a442bdae085",
+        "android_client_info": {
+          "package_name": "com.abhishek.baniya.expense_manager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvbsQFotkHJKUZ1mXcdT1U3uwBYXZoOnU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,5 +1,5 @@
 name: expense_manager
-description: "A new Flutter project."
+description: "Offline-First Expense Manager with Clean Architecture, GetX, Encrypted Drift & Firebase."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -36,8 +36,44 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
 
+  # State Management, DI & Routing
+  get:
+
+  # Local Encrypted Database (Drift + SQLCipher)
+  drift: ^2.20.2
+  sqlite3: ^2.4.6
+  sqlcipher_flutter_libs: ^0.6.3
+  path_provider: ^2.1.4
+  path: ^1.9.0
+
+  # Firebase (Auth & Offline Firestore)
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.4
+
+  # Security & Connectivity
+  flutter_secure_storage: ^9.2.2
+  local_auth: ^2.3.0
+  connectivity_plus: ^6.0.5
+  crypto: ^3.0.5
+
+  # UI, Charts, Notifications & Export
+  fl_chart:
+  flutter_local_notifications:
+  intl:
+  uuid:
+  csv:
+  share_plus:
+  equatable:
+  timezone: ^0.11.2
+  firebase_app_check: ^0.3.2+10
+  firebase_crashlytics: ^4.3.10
+  firebase_analytics: ^11.6.0
 dev_dependencies:
   flutter_test:
+    sdk: flutter
+
+  integration_test:
     sdk: flutter
 
   # The "flutter_lints" package below contains a set of recommended lints to
@@ -46,6 +82,10 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+
+  drift_dev:
+  build_runner:
+  mocktail:
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
