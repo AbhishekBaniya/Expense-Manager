@@ -57,7 +57,7 @@ Future<void> main() async {
   runApp(ExpenseManagerApp(database: encryptedDb));
 }
 
-class ExpenseManagerApp extends StatelessWidget {
+/*class ExpenseManagerApp extends StatelessWidget {
   final AppDatabase database;
 
   const ExpenseManagerApp({super.key, required this.database});
@@ -88,6 +88,42 @@ class ExpenseManagerApp extends StatelessWidget {
       //home: const MainNavigationShell(),
       home: const AuthGate(),
       //home: const AppLockGate(child: MainNavigationShell()),
+    );
+  }
+}*/
+
+class ExpenseManagerApp extends StatelessWidget {
+  final AppDatabase database;
+
+  // Optional overrides for isolated widget testing.
+  final Bindings? bindingOverride;
+  final Widget? homeOverride;
+
+  const ExpenseManagerApp({
+    super.key,
+    required this.database,
+    this.bindingOverride,
+    this.homeOverride,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GetMaterialApp(
+      debugShowCheckedModeBanner: false,
+      initialBinding: bindingOverride ?? InitialBinding(database: database),
+      darkTheme: AppTheme.dark,
+      theme: AppTheme.light,
+      themeMode: flutter.ThemeMode.system,
+      enableLog: true,
+      useInheritedMediaQuery: true,
+      smartManagement: SmartManagement.full,
+      showPerformanceOverlay: false,
+      textDirection: TextDirection.ltr,
+      defaultGlobalState: true,
+      transitionDuration: Duration.zero,
+      popGesture: true,
+      opaqueRoute: false,
+      home: homeOverride ?? const AuthGate(),
     );
   }
 }
