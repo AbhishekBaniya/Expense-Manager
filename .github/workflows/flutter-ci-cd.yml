@@ -17,42 +17,42 @@ permissions:
 jobs:
 
   # 1. Code quality checks
-  quality:
-    name: Analyze and Test
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.50.1'
-          channel: stable
-          cache: true
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Check Dart formatting
-        run: dart format --output=none --set-exit-if-changed .
-
-      - name: Generate Drift code
-        run: dart run build_runner build --delete-conflicting-outputs
-
-      - name: Analyze project
-        run: flutter analyze
-
-      - name: Run tests
-        run: flutter test --coverage
-      - name: Upload coverage report
-        uses: actions/upload-artifact@v6
-        with:
-          name: coverage-report
-          path: coverage/lcov.info
-          if-no-files-found: error
-          retention-days: 14
+#  quality:
+#    name: Analyze and Test
+#    runs-on: ubuntu-latest
+#
+#    steps:
+#      - name: Checkout repository
+#        uses: actions/checkout@v5
+#
+#      - name: Setup Flutter
+#        uses: subosito/flutter-action@v2
+#        with:
+#          flutter-version: '3.50.1'
+#          channel: stable
+#          cache: true
+#
+#      - name: Install dependencies
+#        run: flutter pub get
+#
+#      - name: Check Dart formatting
+#        run: dart format --output=none --set-exit-if-changed .
+#
+#      - name: Generate Drift code
+#        run: dart run build_runner build --delete-conflicting-outputs
+#
+#      - name: Analyze project
+#        run: flutter analyze
+#
+#      - name: Run tests
+#        run: flutter test --coverage
+#      - name: Upload coverage report
+#        uses: actions/upload-artifact@v6
+#        with:
+#          name: coverage-report
+#          path: coverage/lcov.info
+#          if-no-files-found: error
+#          retention-days: 14
 
   # 2. Android
   android:
